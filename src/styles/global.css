@@ -1,0 +1,30 @@
+@import '@fontsource-variable/open-sans';
+@import "tailwindcss";
+
+@theme {
+    --font-open: 'Open Sans Variable', sans-serif;
+
+    /*-- colores personalizados --*/
+    --color-blanco: #ffffff;
+    --color-azul-oscuro: #002D3C;
+    --color-verde-neon: #8EE000;
+    --color-morado: #6B2A8C;
+    --color-body: #3B3758;
+    --color-gris-claro: #E0E0E0;
+    --color-gris-oscuro: #333333;
+    --color-rojo: #E53935;
+    --color-amarillo: #FFB300;
+    --color-border-card: #1A4B5C;
+}
+
+@layer components {
+    .titulo {
+        @apply text-[#E1B728] font-open text-center uppercase text-3xl underline pb-6
+    }
+    .boton{
+        @apply text-sm px-4 py-2 font-semibold rounded-3xl  bg-verde-neon text-black 
+    }
+    .card{
+        @apply border shadow-verde-neon border-border-card rounded-4xl  p-6 flex flex-col items-center text-center
+    }
+}

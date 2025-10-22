@@ -1,0 +1,52 @@
+---
+import { data } from "../lib/conection";
+
+interface Character {
+    id: string;
+    name: string;
+    status: string;
+    species: string;
+    type: string;
+    image: string;
+    origin: string[];
+    gender: string;
+}
+
+const personajes: Character[] = await data();
+---
+
+<div class="container mx-auto pt-10">
+    <div class="grid grid-cols-4 gap-8">
+        {
+            personajes.map((personaje) => (
+                <div class="card">
+                    <img
+                        src={personaje.image}
+                        alt={personaje.name}
+                        class="rounded-full  w-42 h-42 object-contain mb-4 border-4 border-verde-neon  "
+                    />
+                    <h3 class="text-white text-xl font-bold pb-10">
+                        {personaje.name}
+                    </h3>
+                    <p class="text-white text-sm">
+                        <span class="font-medium">Especie:</span>
+                        {personaje.species}
+                    </p>
+                      <p class="text-white text-sm">
+                        <span class="font-medium">Genero:</span>
+                        {personaje.gender}
+                    </p>
+                    <p class="text-white text-sm mb-4">
+                        <span class="font-medium">Origen:</span>
+                        {personaje.origin}
+                    </p>
+                    <div class="rounded-xs p-6">
+                        <a href="" class="boton">
+                            Ver detalles
+                        </a>
+                    </div>
+                </div>
+            ))
+        }
+    </div>
+</div>
